@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0b0c10;
+  --color-carbon: #14161c;
+  --color-graphite: #1e212b;
+  --color-graphite-border: #2c3140;
+  --color-flame: #f97316;
+  --color-flame-bright: #ff8c38;
+  --color-gold: #f4c86a;
+  --color-gold-light: #fae0a5;
+  --color-crimson: #9f1c2b;
+  --color-crimson-dark: #7a121f;
+  --color-pine: #144d3c;
+  --color-snow: #f8fafc;
+  --color-muted: #9ca3af;
+
+  --font-display: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-obsidian);
+    color: var(--color-snow);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: var(--color-obsidian);
+    color: var(--color-snow);
+  }
+
+  ::selection {
+    background-color: var(--color-flame);
+    color: #0b0c10;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--color-flame);
+    outline-offset: 3px;
+  }
+}
+
+/* Marquee bidirecional contínuo */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-reverse 36s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+/* Neve e faíscas natalinas 100% CSS GPU (zero flicker) */
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--flake-opacity, 0.7);
+  }
+  88% {
+    opacity: var(--flake-opacity, 0.7);
+  }
+  100% {
+    transform: translate3d(var(--flake-drift, 30px), 108vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.snowflake {
+  animation: snowfall var(--flake-duration, 14s) linear var(--flake-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* Rotação suave de raios SVG (100% GPU, sem flicker) */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 34s linear infinite;
+  will-change: transform;
+}
+
+/* Luzinhas de Natal piscando suavemente */
+@keyframes fairy-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+
+.fairy-bulb {
+  animation: fairy-glow var(--bulb-duration, 3s) ease-in-out var(--bulb-delay, 0s) infinite;
+}
+
+/* Brilho laranja-ouro líquido nas letras */
+@keyframes fire-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.text-flame-shimmer {
+  padding-right: 0.05em;
+  background-image: linear-gradient(
+    110deg,
+    #f97316 0%,
+    #fae0a5 32%,
+    #ff6b1a 56%,
+    #fff3cf 80%,
+    #f97316 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fire-shimmer 5s ease-in-out infinite;
+}
+
+/* Onda de brilho nos botões */
+@keyframes btn-shine {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  45%,
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.36),
+    transparent
+  );
+  animation: btn-shine 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .snowflake,
+  .animate-slow-spin,
+  .fairy-bulb,
+  .text-flame-shimmer,
+  .btn-shine::after {
+    animation: none;
+  }
+}
